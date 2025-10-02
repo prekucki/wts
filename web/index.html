@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WTStance Telemetry</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#111827">
+</head>
+<body>
+    <header>
+        <h1>WTStance Telemetry</h1>
+        <p class="subtitle">Connect to the WTStance892 sensor over Web Bluetooth and inspect live telemetry.</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <button id="connect-btn">Connect</button>
+            <button id="toggle-stream-btn" disabled>Pause stream</button>
+            <label class="interval-control">
+                Log every
+                <input id="interval-input" type="number" min="0.1" step="0.1" value="2" aria-label="Log interval in seconds">
+                s
+            </label>
+            <label class="threshold-control">
+                Rep thresholds
+                <input id="neg-threshold-input" type="number" step="10" value="-120" aria-label="Negative threshold (mg)">
+                /
+                <input id="pos-threshold-input" type="number" step="10" value="120" aria-label="Positive threshold (mg)">
+            </label>
+            <button id="clear-log-btn" disabled type="button">Clear log</button>
+            <span id="connection-status" class="status">Not connected</span>
+        </section>
+
+        <section class="card">
+            <h2>Device</h2>
+            <dl class="details" id="device-details">
+                <div><dt>Name</dt><dd><span id="device-name">&mdash;</span></dd></div>
+                <div><dt>Identifier</dt><dd><span id="device-id">&mdash;</span></dd></div>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Last Frame</h2>
+            <div class="frame-grid" id="last-frame">
+                <div class="placeholder">No data yet</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Visualization</h2>
+            <canvas id="telemetry-chart" width="800" height="280" role="img" aria-label="Recent acceleration"></canvas>
+            <div class="rep-summary">
+                <span id="rep-count">Reps: 0</span>
+                <span id="rep-last">Last rep: &mdash;</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Live Feed</h2>
+            <div class="log-header">
+                <span>Seq</span>
+                <span>Timestamp</span>
+                <span>Status</span>
+                <span>Accel (x, y, z)</span>
+                <span>Gyro (x, y, z)</span>
+                <span>Orientation (deg)</span>
+                <span>Vertical Acc (mg)</span>
+                <span>Vertical Pos (m)</span>
+            </div>
+            <div id="log" class="log"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>This PWA needs a secure origin (https) and a browser with Web Bluetooth support (Chrome, Edge, or Android-based Chromium).</p>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+            });
+        }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

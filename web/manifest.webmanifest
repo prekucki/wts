@@ -1,0 +1,17 @@
+{
+  "name": "WTStance Telemetry",
+  "short_name": "WTStance",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "description": "Progressive Web App for streaming WTStance892 telemetry over Web Bluetooth.",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512",
+      "purpose": "any"
+    }
+  ]
+}
